@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "serialNumber": "urn:uuid:ddb37f39-d039-4a6e-86aa-53d6d7e2fec1",
+  "metadata": {
+    "timestamp": "2026-06-02T09:43:10.345Z",
+    "tools": {
+      "components": [
+        {
+          "type": "library",
+          "name": "sdk-build-plugins",
+          "group": "@servicenow",
+          "version": "4.6.1",
+          "author": "ServiceNow"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "x-rptp-asset-tracking",
+      "version": "1.0.0",
+      "bom-ref": "pkg:servicenow/x-rptp-asset-tracking@1.0.0?sys_scope_id=0fac279eff344b5019a8ffda7c4fd929",
+      "description": "Asset tracking",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNLICENSED"
+          }
+        }
+      ],
+      "purl": "pkg:servicenow/x-rptp-asset-tracking@1.0.0?sys_scope_id=0fac279eff344b5019a8ffda7c4fd929"
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:servicenow/x-rptp-asset-tracking@1.0.0?sys_scope_id=0fac279eff344b5019a8ffda7c4fd929"
+    }
+  ]
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_rptp_asset_track/x-rptp-asset-tracking/1.0.0/bom.json</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>suhas.kp</sys_created_by>
+        <sys_created_on>2026-05-14 14:02:05</sys_created_on>
+        <sys_id>1828a07fd5184551aa359671bfe11a55</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_rptp_asset_track/x-rptp-asset-tracking/1.0.0/bom.json</sys_name>
+        <sys_package display_value="Asset Tracking" source="x_rptp_asset_track">0fac279eff344b5019a8ffda7c4fd929</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Asset Tracking">0fac279eff344b5019a8ffda7c4fd929</sys_scope>
+        <sys_update_name>sys_module_1828a07fd5184551aa359671bfe11a55</sys_update_name>
+        <sys_updated_by>suhas.kp</sys_updated_by>
+        <sys_updated_on>2026-05-14 14:02:05</sys_updated_on>
+    </sys_module>
+</record_update>

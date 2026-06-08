@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_definition">
+    <sys_ws_definition action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <base_uri>/api/x_rptp_asset_track/assets_portfolio</base_uri>
+        <consumes>application/json</consumes>
+        <consumes_customized>true</consumes_customized>
+        <default_version>v1</default_version>
+        <doc_link/>
+        <enforce_acl/>
+        <is_versioned>true</is_versioned>
+        <name>Assets Portfolio API</name>
+        <namespace>x_rptp_asset_track</namespace>
+        <produces>application/json</produces>
+        <produces_customized>true</produces_customized>
+        <service_id>assets_portfolio</service_id>
+        <short_description>API for managing ServiceNow assets portfolio</short_description>
+        <sys_class_name>sys_ws_definition</sys_class_name>
+        <sys_created_by>suhas.kp</sys_created_by>
+        <sys_created_on>2026-05-28 16:04:16</sys_created_on>
+        <sys_id>c57e0c292e2b485cbf734af24d47ae23</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Assets Portfolio API</sys_name>
+        <sys_package display_value="Asset Tracking" source="x_rptp_asset_track">0fac279eff344b5019a8ffda7c4fd929</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Asset Tracking">0fac279eff344b5019a8ffda7c4fd929</sys_scope>
+        <sys_update_name>sys_ws_definition_c57e0c292e2b485cbf734af24d47ae23</sys_update_name>
+        <sys_updated_by>suhas.kp</sys_updated_by>
+        <sys_updated_on>2026-05-28 16:04:16</sys_updated_on>
+    </sys_ws_definition>
+</record_update>

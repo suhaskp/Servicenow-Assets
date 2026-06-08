@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="5f8d93c3ff01839019a8ffda7c4fd9c7" sys_domain="global" table="x_rptp_asset_track_demo_videos" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>138d93c3ff01839019a8ffda7c4fd9fa</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_asset</element>
+            <position>1</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>1b8d93c3ff01839019a8ffda7c4fd9fb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>2</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>978d93c3ff01839019a8ffda7c4fd9fc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_order</element>
+            <position>3</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>278d93c3ff01839019a8ffda7c4fd9fd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>4</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>a38d93c3ff01839019a8ffda7c4fd9fe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_embed_url</element>
+            <position>5</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>238d93c3ff01839019a8ffda7c4fd9ff</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_video_type</element>
+            <position>6</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>af8d93c3ff01839019a8ffda7c4fd9ff</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_description</element>
+            <position>7</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>2f8dd3c3ff01839019a8ffda7c4fd900</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_persona</element>
+            <position>8</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>ab8dd3c3ff01839019a8ffda7c4fd901</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_active</element>
+            <position>9</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>2b8dd3c3ff01839019a8ffda7c4fd902</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_name</element>
+            <position>10</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>6f8dd3c3ff01839019a8ffda7c4fd90f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_video_url</element>
+            <position>11</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>eb8dd3c3ff01839019a8ffda7c4fd910</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_duration</element>
+            <position>12</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>6b8dd3c3ff01839019a8ffda7c4fd911</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_thumbnail</element>
+            <position>13</position>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:10</sys_created_on>
+            <sys_id>e78dd3c3ff01839019a8ffda7c4fd912</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_rptp_asset_track_demo_videos" sys_domain="global" view="Default view">5f8d93c3ff01839019a8ffda7c4fd9c7</sys_ui_section>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:10</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_rptp_asset_track_demo_videos</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-05-29 06:04:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5f8d93c3ff01839019a8ffda7c4fd9c7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_rptp_asset_track_demo_videos</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Asset Tracking" source="x_rptp_asset_track">0fac279eff344b5019a8ffda7c4fd929</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Asset Tracking">0fac279eff344b5019a8ffda7c4fd929</sys_scope>
+            <sys_update_name>sys_ui_section_5f8d93c3ff01839019a8ffda7c4fd9c7</sys_update_name>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-05-29 06:04:50</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

@@ -1,0 +1,715 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[import { gs } from '@servicenow/glide'
+import { GlideRecord } from '@servicenow/glide'
+import { RESTAPIRequest, RESTAPIResponse } from '@servicenow/glide/sn_ws_int'
+
+/**
+ * Server-side handlers for Assets Portfolio REST API
+ */
+
+// Industry mapping from display labels to choice values
+const INDUSTRY_VALUE_MAP = {
+  'Banking, NBFC': 'banking_nbfc',
+  'CRM': 'crm',
+  'Retail': 'retail',
+  'Manufacturing': 'manufacturing',
+  'Telecom': 'telecom',
+  'Construction': 'construction',
+  'Insurance': 'insurance'
+};
+
+const INDUSTRY_LABEL_MAP = {
+  'banking_nbfc': 'Banking, NBFC',
+  'crm': 'CRM',
+  'retail': 'Retail',
+  'manufacturing': 'Manufacturing',
+  'telecom': 'Telecom',
+  'construction': 'Construction',
+  'insurance': 'Insurance'
+};
+
+/**
+ * Safely parse JSON field with fallback
+ */
+function safeParseJSON(value, fallback = []) {
+  if (!value) return fallback;
+  
+  try {
+    return JSON.parse(value);
+  } catch (error) {
+    gs.warn('Failed to parse JSON field: ' + value + ', error: ' + error.message);
+    return fallback;
+  }
+}
+
+/**
+ * Convert demo video record to client format
+ */
+function formatVideoForClient(record) {
+  // Fix the active field conversion - it should be true if u_active is 'true' or '1'
+  const activeValue = record.getValue('u_active');
+  const isActive = activeValue === 'true' || activeValue === '1' || activeValue === 1;
+  
+  return {
+    id: record.getUniqueValue(),
+    name: record.getValue('u_name'),
+    assetId: record.getValue('u_asset'),
+    persona: record.getValue('u_persona'),
+    videoUrl: record.getValue('u_video_url'),
+    embedUrl: record.getValue('u_embed_url'),
+    thumbnail: record.getValue('u_thumbnail'),
+    duration: record.getValue('u_duration'),
+    active: isActive,  // Fixed conversion
+    order: parseInt(record.getValue('u_order')) || 0,
+    videoType: record.getValue('u_video_type'),
+    description: record.getValue('u_description')
+  };
+}
+function formatAssetForClient(record) {
+  return {
+    id: record.getUniqueValue(),
+    name: record.getValue('name'),
+    prospects: record.getValue('prospects'),
+    industry: INDUSTRY_LABEL_MAP[record.getValue('industry')] || record.getValue('industry'),
+    deliveredDate: record.getValue('delivered_date'),
+    features: record.getValue('features'),
+    personas: safeParseJSON(record.getValue('personas')),
+    modules: safeParseJSON(record.getValue('modules')),
+    categories: safeParseJSON(record.getValue('categories'))
+  };
+}
+
+/**
+ * GET /api/x_rptp_asset_track/v1/assets_portfolio/assets
+ * Retrieve all assets from the portfolio
+ */
+export function getAssets(request, response) {
+  try {
+    const gr = new GlideRecord('x_rptp_asset_track_asset');
+    gr.addQuery('active', 'true');
+    gr.query();
+    
+    const assets = [];
+    while (gr.next()) {
+      assets.push(formatAssetForClient(gr));
+    }
+    
+    const responseBody = {
+      success: true,
+      data: assets,
+      count: assets.length
+    };
+    
+    response.setStatus(200);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(responseBody));
+    
+  } catch (error) {
+    gs.error('Error in getAssets: ' + error.message);
+    
+    const errorResponse = {
+      success: false,
+      error: 'Failed to retrieve assets',
+      message: error.message
+    };
+    
+    response.setStatus(500);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+  }
+}
+
+/**
+ * GET /api/x_rptp_asset_track/v1/assets_portfolio/assets/{asset_id}/videos
+ * Retrieve demo videos for a specific asset
+ */
+export function getDemoVideos(request, response) {
+  try {
+    const assetId = request.pathParams.asset_id;
+    
+    if (!assetId) {
+      const errorResponse = {
+        success: false,
+        error: 'Asset ID is required'
+      };
+      
+      response.setStatus(400);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    const gr = new GlideRecord('x_rptp_asset_track_demo_videos');
+    gr.addQuery('u_asset', assetId);
+    // Query for both "true" and "1" as active values
+    gr.addQuery('u_active', 'IN', 'true,1');
+    gr.orderBy('u_order');
+    gr.orderBy('u_name');
+    gr.query();
+    
+    const videos = [];
+    while (gr.next()) {
+      videos.push(formatVideoForClient(gr));
+    }
+    
+    const responseBody = {
+      success: true,
+      data: videos,
+      count: videos.length
+    };
+    
+    response.setStatus(200);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(responseBody));
+    
+  } catch (error) {
+    gs.error('Error in getDemoVideos: ' + error.message);
+    
+    const errorResponse = {
+      success: false,
+      error: 'Failed to retrieve demo videos',
+      message: error.message
+    };
+    
+    response.setStatus(500);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+  }
+}
+
+/**
+ * POST /api/x_rptp_asset_track/v1/assets_portfolio/assets/{asset_id}/videos
+ * Create a new demo video for an asset
+ */
+export function createDemoVideo(request, response) {
+  try {
+    const assetId = request.pathParams.asset_id;
+    
+    let data = {};
+    if (request.body && typeof request.body === 'string') {
+      try {
+        const parsedBody = JSON.parse(request.body);
+        data = parsedBody.data || parsedBody;
+      } catch (parseError) {
+        gs.error('Failed to parse request body JSON: ' + parseError.message);
+        data = {};
+      }
+    } else if (request.body && typeof request.body === 'object') {
+      data = request.body.data || request.body;
+    }
+    
+    if (!assetId) {
+      const errorResponse = {
+        success: false,
+        error: 'Asset ID is required'
+      };
+      
+      response.setStatus(400);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    const gr = new GlideRecord('x_rptp_asset_track_demo_videos');
+    gr.initialize();
+    
+    // Set the values
+    gr.setValue('u_name', data.name || '');
+    gr.setValue('u_asset', assetId);
+    gr.setValue('u_persona', data.persona || '');
+    gr.setValue('u_video_url', data.videoUrl || '');
+    gr.setValue('u_thumbnail', data.thumbnail || '');
+    gr.setValue('u_duration', data.duration || '');
+    gr.setValue('u_active', data.active !== false);
+    gr.setValue('u_order', data.order || 0);
+    gr.setValue('u_video_type', data.videoType || '');
+    gr.setValue('u_description', data.description || '');
+    
+    const sysId = gr.insert();
+    
+    if (sysId) {
+      const newGr = new GlideRecord('x_rptp_asset_track_demo_videos');
+      if (newGr.get(sysId)) {
+        const createdVideo = formatVideoForClient(newGr);
+        
+        const responseBody = {
+          success: true,
+          data: createdVideo,
+          message: 'Demo video created successfully'
+        };
+        
+        response.setStatus(201);
+        response.setHeader('Content-Type', 'application/json');
+        response.getStreamWriter().writeString(JSON.stringify(responseBody));
+      }
+    } else {
+      throw new Error('Failed to create demo video record');
+    }
+    
+  } catch (error) {
+    gs.error('Error in createDemoVideo: ' + error.message);
+    
+    const errorResponse = {
+      success: false,
+      error: 'Failed to create demo video',
+      message: error.message
+    };
+    
+    response.setStatus(500);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+  }
+}
+
+/**
+ * PUT /api/x_rptp_asset_track/v1/assets_portfolio/videos/{video_id}
+ * Update an existing demo video
+ */
+export function updateDemoVideo(request, response) {
+  try {
+    const videoId = request.pathParams.video_id;
+    
+    let data = {};
+    if (request.body && typeof request.body === 'string') {
+      try {
+        const parsedBody = JSON.parse(request.body);
+        data = parsedBody.data || parsedBody;
+      } catch (parseError) {
+        gs.error('Failed to parse request body JSON: ' + parseError.message);
+        data = {};
+      }
+    } else if (request.body && typeof request.body === 'object') {
+      data = request.body.data || request.body;
+    }
+    
+    if (!videoId) {
+      const errorResponse = {
+        success: false,
+        error: 'Video ID is required'
+      };
+      
+      response.setStatus(400);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    const gr = new GlideRecord('x_rptp_asset_track_demo_videos');
+    if (!gr.get(videoId)) {
+      const errorResponse = {
+        success: false,
+        error: 'Demo video not found'
+      };
+      
+      response.setStatus(404);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    // Update fields if provided
+    if (data.hasOwnProperty('name')) gr.setValue('u_name', data.name || '');
+    if (data.hasOwnProperty('persona')) gr.setValue('u_persona', data.persona || '');
+    if (data.hasOwnProperty('videoUrl')) gr.setValue('u_video_url', data.videoUrl || '');
+    if (data.hasOwnProperty('thumbnail')) gr.setValue('u_thumbnail', data.thumbnail || '');
+    if (data.hasOwnProperty('duration')) gr.setValue('u_duration', data.duration || '');
+    if (data.hasOwnProperty('active')) gr.setValue('u_active', data.active !== false);
+    if (data.hasOwnProperty('order')) gr.setValue('u_order', data.order || 0);
+    if (data.hasOwnProperty('videoType')) gr.setValue('u_video_type', data.videoType || '');
+    if (data.hasOwnProperty('description')) gr.setValue('u_description', data.description || '');
+    
+    const success = gr.update();
+    
+    if (success) {
+      const updatedGr = new GlideRecord('x_rptp_asset_track_demo_videos');
+      if (updatedGr.get(videoId)) {
+        const updatedVideo = formatVideoForClient(updatedGr);
+        
+        const responseBody = {
+          success: true,
+          data: updatedVideo,
+          message: 'Demo video updated successfully'
+        };
+        
+        response.setStatus(200);
+        response.setHeader('Content-Type', 'application/json');
+        response.getStreamWriter().writeString(JSON.stringify(responseBody));
+      }
+    } else {
+      throw new Error('Failed to update demo video record');
+    }
+    
+  } catch (error) {
+    gs.error('Error in updateDemoVideo: ' + error.message);
+    
+    const errorResponse = {
+      success: false,
+      error: 'Failed to update demo video',
+      message: error.message
+    };
+    
+    response.setStatus(500);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+  }
+}
+
+/**
+ * DELETE /api/x_rptp_asset_track/v1/assets_portfolio/videos/{video_id}
+ * Delete a demo video
+ */
+export function deleteDemoVideo(request, response) {
+  try {
+    const videoId = request.pathParams.video_id;
+    
+    if (!videoId) {
+      const errorResponse = {
+        success: false,
+        error: 'Video ID is required'
+      };
+      
+      response.setStatus(400);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    const gr = new GlideRecord('x_rptp_asset_track_demo_videos');
+    if (!gr.get(videoId)) {
+      const errorResponse = {
+        success: false,
+        error: 'Demo video not found'
+      };
+      
+      response.setStatus(404);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    // Soft delete by setting active to false
+    gr.setValue('u_active', 'false');
+    const success = gr.update();
+    
+    if (success) {
+      const responseBody = {
+        success: true,
+        message: 'Demo video deleted successfully'
+      };
+      
+      response.setStatus(200);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(responseBody));
+    } else {
+      throw new Error('Failed to delete demo video record');
+    }
+    
+  } catch (error) {
+    gs.error('Error in deleteDemoVideo: ' + error.message);
+    
+    const errorResponse = {
+      success: false,
+      error: 'Failed to delete demo video',
+      message: error.message
+    };
+    
+    response.setStatus(500);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+  }
+}
+
+/**
+ * POST /api/x_rptp_asset_track/v1/assets_portfolio/assets
+ * Create a new asset in the portfolio
+ */
+export function createAsset(request, response) {
+  try {
+    // DEBUG: Log everything about the request
+    gs.info('=== CREATE ASSET DEBUG START ===');
+    gs.info('Request method: ' + request.method);
+    gs.info('Request body type: ' + typeof request.body);
+    gs.info('Request body raw: ' + JSON.stringify(request.body));
+    
+    // Parse the request body correctly - ServiceNow REST API structure
+    let data = {};
+    
+    // Handle different request body formats
+    if (request.body && typeof request.body === 'string') {
+      gs.info('Processing string request body...');
+      try {
+        const parsedBody = JSON.parse(request.body);
+        gs.info('Parsed body structure: ' + JSON.stringify(parsedBody));
+        data = parsedBody.data || parsedBody;
+        gs.info('Extracted data from parsedBody: ' + JSON.stringify(data));
+      } catch (parseError) {
+        gs.error('Failed to parse request body JSON: ' + parseError.message);
+        data = {};
+      }
+    } else if (request.body && typeof request.body === 'object') {
+      gs.info('Processing object request body...');
+      gs.info('Request body object keys: ' + Object.keys(request.body).join(', '));
+      if (request.body.data) {
+        gs.info('Found data property in request body: ' + JSON.stringify(request.body.data));
+        data = request.body.data;
+      } else {
+        gs.info('No data property found, using request body directly');
+        data = request.body;
+      }
+    } else {
+      gs.warn('Unexpected request body format or empty body');
+      gs.info('Request body is: ' + request.body);
+    }
+    
+    gs.info('Final extracted data: ' + JSON.stringify(data));
+    gs.info('Data keys: ' + (data ? Object.keys(data).join(', ') : 'No keys'));
+    gs.info('=== CREATE ASSET DEBUG END ===');
+    
+    const gr = new GlideRecord('x_rptp_asset_track_asset');
+    gr.initialize();
+    
+    // Set the values with proper null checking
+    gr.setValue('name', data.name || '');
+    gr.setValue('prospects', data.prospects || '');
+    gr.setValue('industry', INDUSTRY_VALUE_MAP[data.industry] || data.industry || '');
+    gr.setValue('delivered_date', data.deliveredDate || '');
+    gr.setValue('features', data.features || '');
+    gr.setValue('personas', JSON.stringify(data.personas || []));
+    gr.setValue('modules', JSON.stringify(data.modules || []));
+    gr.setValue('categories', JSON.stringify(data.categories || []));
+    gr.setValue('active', 'true');
+    
+    const sysId = gr.insert();
+    
+    if (sysId) {
+      // Retrieve the created record to return it
+      const newGr = new GlideRecord('x_rptp_asset_track_asset');
+      if (newGr.get(sysId)) {
+        const createdAsset = formatAssetForClient(newGr);
+        
+        const responseBody = {
+          success: true,
+          data: createdAsset,
+          message: 'Asset created successfully'
+        };
+        
+        response.setStatus(201);
+        response.setHeader('Content-Type', 'application/json');
+        response.getStreamWriter().writeString(JSON.stringify(responseBody));
+      }
+    } else {
+      throw new Error('Failed to create asset record');
+    }
+    
+  } catch (error) {
+    gs.error('Error in createAsset: ' + error.message);
+    
+    const errorResponse = {
+      success: false,
+      error: 'Failed to create asset',
+      message: error.message
+    };
+    
+    response.setStatus(500);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+  }
+}
+
+/**
+ * PUT /api/x_rptp_asset_track/v1/assets_portfolio/assets/{sys_id}
+ * Update an existing asset in the portfolio
+ */
+export function updateAsset(request, response) {
+  try {
+    const sysId = request.pathParams.sys_id;
+    
+    // Parse the request body correctly - ServiceNow REST API structure  
+    let data = {};
+    
+    if (request.body && typeof request.body === 'string') {
+      try {
+        const parsedBody = JSON.parse(request.body);
+        data = parsedBody.data || parsedBody;
+      } catch (parseError) {
+        gs.error('Failed to parse request body JSON: ' + parseError.message);
+        data = {};
+      }
+    } else if (request.body && typeof request.body === 'object') {
+      data = request.body.data || request.body;
+    }
+    
+    gs.info('updateAsset called with sysId: ' + sysId + ', parsed data: ' + JSON.stringify(data));
+    
+    if (!sysId) {
+      const errorResponse = {
+        success: false,
+        error: 'Asset ID (sys_id) is required'
+      };
+      
+      response.setStatus(400);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    if (!data) {
+      const errorResponse = {
+        success: false,
+        error: 'No data provided for update'
+      };
+      
+      response.setStatus(400);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    const gr = new GlideRecord('x_rptp_asset_track_asset');
+    if (!gr.get(sysId)) {
+      gs.warn('Asset not found with sys_id: ' + sysId);
+      const errorResponse = {
+        success: false,
+        error: 'Asset not found with ID: ' + sysId
+      };
+      
+      response.setStatus(404);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    gs.info('Found asset record, current values: name=' + gr.getValue('name') + ', prospects=' + gr.getValue('prospects'));
+    
+    // Update the fields if provided - Fixed to handle empty strings and null values properly
+    if (data.hasOwnProperty('name')) gr.setValue('name', data.name || '');
+    if (data.hasOwnProperty('prospects')) gr.setValue('prospects', data.prospects || '');
+    if (data.hasOwnProperty('industry')) gr.setValue('industry', INDUSTRY_VALUE_MAP[data.industry] || data.industry || '');
+    if (data.hasOwnProperty('deliveredDate')) gr.setValue('delivered_date', data.deliveredDate || '');
+    if (data.hasOwnProperty('features')) gr.setValue('features', data.features || '');
+    if (data.hasOwnProperty('personas')) gr.setValue('personas', JSON.stringify(data.personas || []));
+    if (data.hasOwnProperty('modules')) gr.setValue('modules', JSON.stringify(data.modules || []));
+    if (data.hasOwnProperty('categories')) gr.setValue('categories', JSON.stringify(data.categories || []));
+    
+    gs.info('About to update asset with new values: name=' + gr.getValue('name') + ', prospects=' + gr.getValue('prospects'));
+    
+    const success = gr.update();
+    
+    if (success) {
+      gs.info('Asset update successful');
+      // Retrieve the updated record to return it
+      const updatedGr = new GlideRecord('x_rptp_asset_track_asset');
+      if (updatedGr.get(sysId)) {
+        const updatedAsset = formatAssetForClient(updatedGr);
+        
+        const responseBody = {
+          success: true,
+          data: updatedAsset,
+          message: 'Asset updated successfully'
+        };
+        
+        response.setStatus(200);
+        response.setHeader('Content-Type', 'application/json');
+        response.getStreamWriter().writeString(JSON.stringify(responseBody));
+      }
+    } else {
+      gs.error('Failed to update asset record - gr.update() returned false');
+      throw new Error('Failed to update asset record');
+    }
+    
+  } catch (error) {
+    gs.error('Error in updateAsset: ' + error.message);
+    
+    const errorResponse = {
+      success: false,
+      error: 'Failed to update asset',
+      message: error.message
+    };
+    
+    response.setStatus(500);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+  }
+}
+
+/**
+ * DELETE /api/x_rptp_asset_track/v1/assets_portfolio/assets/{sys_id}
+ * Delete an asset from the portfolio
+ */
+export function deleteAsset(request, response) {
+  try {
+    const sysId = request.pathParams.sys_id;
+    
+    if (!sysId) {
+      const errorResponse = {
+        success: false,
+        error: 'Asset ID (sys_id) is required'
+      };
+      
+      response.setStatus(400);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    const gr = new GlideRecord('x_rptp_asset_track_asset');
+    if (!gr.get(sysId)) {
+      const errorResponse = {
+        success: false,
+        error: 'Asset not found'
+      };
+      
+      response.setStatus(404);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+      return;
+    }
+    
+    // Soft delete by setting active to false
+    gr.setValue('active', 'false');
+    const success = gr.update();
+    
+    if (success) {
+      const responseBody = {
+        success: true,
+        message: 'Asset deleted successfully'
+      };
+      
+      response.setStatus(200);
+      response.setHeader('Content-Type', 'application/json');
+      response.getStreamWriter().writeString(JSON.stringify(responseBody));
+    } else {
+      throw new Error('Failed to delete asset record');
+    }
+    
+  } catch (error) {
+    gs.error('Error in deleteAsset: ' + error.message);
+    
+    const errorResponse = {
+      success: false,
+      error: 'Failed to delete asset',
+      message: error.message
+    };
+    
+    response.setStatus(500);
+    response.setHeader('Content-Type', 'application/json');
+    response.getStreamWriter().writeString(JSON.stringify(errorResponse));
+  }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_rptp_asset_track/x-rptp-asset-tracking/1.0.0/src/server/assets-handler.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>suhas.kp</sys_created_by>
+        <sys_created_on>2026-05-28 16:04:14</sys_created_on>
+        <sys_id>c4330e51ef0c4988b458133a36997056</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_rptp_asset_track/x-rptp-asset-tracking/1.0.0/src/server/assets-handler.js</sys_name>
+        <sys_package display_value="Asset Tracking" source="x_rptp_asset_track">0fac279eff344b5019a8ffda7c4fd929</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Asset Tracking">0fac279eff344b5019a8ffda7c4fd929</sys_scope>
+        <sys_update_name>sys_module_c4330e51ef0c4988b458133a36997056</sys_update_name>
+        <sys_updated_by>suhas.kp</sys_updated_by>
+        <sys_updated_on>2026-05-28 16:04:14</sys_updated_on>
+    </sys_module>
+</record_update>

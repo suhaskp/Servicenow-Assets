@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="92eaf31eff384b5019a8ffda7c4fd92b" label="ServiceNow Asset" max_length="40" name="x_rptp_asset_track_asset" type="collection">
+        <element choice="1" default="true" label="Active" max_length="40" name="active" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Yes" sequence="0" value="true"/>
+                <element inactive_on_update="false" label="No" sequence="1" value="false"/>
+            </choice>
+        </element>
+        <element label="Categories (JSON)" max_length="1000" name="categories" type="string"/>
+        <element label="Delivered Date" max_length="20" name="delivered_date" type="string"/>
+        <element label="Features Description" max_length="2000" name="features" type="string"/>
+        <element choice="1" label="Industry" max_length="40" name="industry" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Banking, NBFC" sequence="0" value="banking_nbfc"/>
+                <element inactive_on_update="false" label="CRM" sequence="1" value="crm"/>
+                <element inactive_on_update="false" label="Retail" sequence="2" value="retail"/>
+                <element inactive_on_update="false" label="Manufacturing" sequence="3" value="manufacturing"/>
+                <element inactive_on_update="false" label="Telecom" sequence="4" value="telecom"/>
+                <element inactive_on_update="false" label="Construction" sequence="5" value="construction"/>
+                <element inactive_on_update="false" label="Insurance" sequence="6" value="insurance"/>
+            </choice>
+        </element>
+        <element label="Modules (JSON)" max_length="1000" name="modules" type="string"/>
+        <element display="true" label="Asset Name" max_length="255" name="name" type="string"/>
+        <element label="Personas (JSON)" max_length="1000" name="personas" type="string"/>
+        <element label="Prospects/Client" max_length="255" name="prospects" type="string"/>
+    </element>
+</database>

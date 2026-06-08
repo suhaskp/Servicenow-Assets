@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="516c9f8bffcd439019a8ffda7c4fd9d2" label="Demo Videos" max_length="40" name="x_rptp_asset_track_demo_videos" type="collection">
+        <element default="true" label="Active" max_length="40" name="u_active" type="boolean"/>
+        <element label="Asset" mandatory="true" max_length="32" name="u_asset" reference="x_rptp_asset_track_asset" type="reference"/>
+        <element label="Description" max_length="1000" name="u_description" type="string"/>
+        <element label="Duration" max_length="20" name="u_duration" type="string"/>
+        <element label="Embed URL" max_length="500" name="u_embed_url" read_only="true" type="string"/>
+        <element display="true" label="Video Name" mandatory="true" max_length="255" name="u_name" type="string"/>
+        <element default="0" label="Order" max_length="40" name="u_order" type="integer"/>
+        <element label="Persona" max_length="100" name="u_persona" type="string"/>
+        <element label="Thumbnail URL" max_length="500" name="u_thumbnail" type="string"/>
+        <element choice="1" label="Video Type" max_length="40" name="u_video_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="YouTube" sequence="0" value="youtube"/>
+                <element inactive_on_update="false" label="Vimeo" sequence="1" value="vimeo"/>
+                <element inactive_on_update="false" label="SharePoint" sequence="2" value="sharepoint"/>
+                <element inactive_on_update="false" label="Direct URL" sequence="3" value="direct"/>
+            </choice>
+        </element>
+        <element label="Video URL" mandatory="true" max_length="500" name="u_video_url" type="string"/>
+        <index name="index">
+            <element name="u_asset"/>
+        </index>
+    </element>
+</database>

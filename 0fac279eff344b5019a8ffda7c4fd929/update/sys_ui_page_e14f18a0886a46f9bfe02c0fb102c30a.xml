@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script/>
+        <description>Perfect AI Studio Assets Portfolio Replica - Exact match to GitHub repository</description>
+        <direct>true</direct>
+        <endpoint>x_rptp_asset_track_perfect_replica.do</endpoint>
+        <html><![CDATA[
+<!-- @fluent-import-html WARNING: This file was imported from the output of a static build. Modifications of any kind are likely to result in unintended behavior. In most cases, you should edit the source file of the HTML imported below. If you are absolutely certain you want to take control of this HTML, you can remove this comment to prevent the SDK from regenerating it. However, you will then be responsible for the management of this HTML in your Fluent file. -->
+<html class="-polaris">
+  <head>
+    <title>Perfect AI Studio Assets Portfolio</title>
+    <!-- @sdk:now-ux-globals -->
+    <!-- Resolved from sdk:now-ux-globals tag at NowSDK build time to support earlier Glide releases -->
+    <script>window.NOW = {};
+window.NOW.user = {};
+window.NOW.batch_glide_ajax_requests = false;
+window.NOW.isUsingPolaris = true;
+window.NOW.exclude_dark_theme = "false";
+window.g_ck = "$[gs.getSession().getSessionToken() || gs.getSessionToken()]";</script>
+    <!-- Include ServiceNow's required scripts -->
+    <g:requires name="scripts/doctype/functions_bootstrap14.js"></g:requires>
+    <g:requires name="scripts/lib/prototype.js"></g:requires>
+    <g:requires name="scripts/classes/ajax/GlideURL.js"></g:requires>
+    <g:requires name="scripts/doctype/CustomEventManager.js"></g:requires>
+    <g:requires name="scripts/classes/ajax/GlideAjax.js"></g:requires>
+    <g:requires name="scripts/classes/GlideUser.js"></g:requires>
+    <g2:client_script type="user"></g2:client_script>
+    <link rel="preload" href="/uxasset/set-cache-buster/$[UxFrameworkScriptables.getFlushTimestamp()].js" as="script"></link>
+    <g:requires name="scripts/polaris_theme_refresh_observer.js"></g:requires>
+    <link data-source-id="glide-theme" id="polarisberg_theme_variables" rel="stylesheet" href="/$uxappimmutables.do?sysparm_request_type=ux_theme$[AMP]sysparm_app_sys_id=c86a62e2c7022010099a308dc7c26022$[AMP]uxpcb=$[sn_ui.PolarisUI.getThemeVariableCssCacheKey()]"></link>
+    <script type="module" src="/uxasset/externals/@devsnc/library-uxf/index.jsdbx"></script>
+    <!-- @sdk:now-ux-globals -->
+    <style>/* ULTIMATE FORCE FULL-WIDTH: Override ALL ServiceNow constraints */
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: none !important;
+            overflow-x: auto !important;
+        }
+        
+        /* Target ALL possible ServiceNow containers */
+        body > *,
+        body > div,
+        body > .container,
+        body > .container-fluid,
+        body .wrapper,
+        body .main-content,
+        body .content,
+        body .page-content,
+        .gsft-main,
+        .wrapper,
+        .main-content-wrapper,
+        .gsft-body,
+        .form-content {
+            width: 100% !important;
+            max-width: none !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        
+        /* Root container MUST be full width */
+        #assets-root {
+            width: 100vw !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            position: relative !important;
+            left: 0 !important;
+            right: 0 !important;
+        }
+        
+        /* BREAKOUT: Use negative margins to escape any constraints */
+        #assets-root > * {
+            margin-left: -50vw !important;
+            margin-right: -50vw !important;
+            left: 50% !important;
+            right: 50% !important;
+            width: 100vw !important;
+            position: relative !important;
+        }
+        
+        /* Override Bootstrap and other framework constraints */
+        .container,
+        .container-fluid,
+        .container-sm,
+        .container-md,
+        .container-lg,
+        .container-xl,
+        .container-xxl {
+            width: 100vw !important;
+            max-width: none !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        
+        /* Kill all inline styles that might constrain width */
+        div[style*="max-width"],
+        div[style*="width"],
+        section[style*="max-width"],
+        section[style*="width"] {
+            width: 100vw !important;
+            max-width: none !important;
+        }</style>
+    <script src="/uxasset/externals/x_rptp_asset_track/assets-main.jsdbx?v=20241215f$[AMP]uxpcb=$[UxFrameworkScriptables.getFlushTimestamp()]" type="module"></script>
+  </head>
+  <body>
+    <div id="assets-root"></div>
+  </body>
+</html>]]></html>
+        <name>perfect_replica</name>
+        <processing_script/>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>suhas.kp</sys_created_by>
+        <sys_created_on>2026-05-15 08:06:17</sys_created_on>
+        <sys_id>e14f18a0886a46f9bfe02c0fb102c30a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>perfect_replica</sys_name>
+        <sys_package display_value="Asset Tracking" source="x_rptp_asset_track">0fac279eff344b5019a8ffda7c4fd929</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Asset Tracking">0fac279eff344b5019a8ffda7c4fd929</sys_scope>
+        <sys_update_name>sys_ui_page_e14f18a0886a46f9bfe02c0fb102c30a</sys_update_name>
+        <sys_updated_by>suhas.kp</sys_updated_by>
+        <sys_updated_on>2026-05-15 08:06:17</sys_updated_on>
+    </sys_ui_page>
+</record_update>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="active" table="x_rptp_asset_track_asset" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>active</element>
+            <name>x_rptp_asset_track_asset</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-05-28 14:35:13</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>active</sys_name>
+            <sys_package display_value="Asset Tracking" source="x_rptp_asset_track">0fac279eff344b5019a8ffda7c4fd929</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Asset Tracking">0fac279eff344b5019a8ffda7c4fd929</sys_scope>
+            <sys_update_name>sys_choice_x_rptp_asset_track_asset_active</sys_update_name>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-05-28 14:35:13</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>active</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Yes</label>
+            <language>en</language>
+            <name>x_rptp_asset_track_asset</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:08</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:08</sys_updated_on>
+            <value>true</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>active</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>No</label>
+            <language>en</language>
+            <name>x_rptp_asset_track_asset</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>suhas.kp</sys_created_by>
+            <sys_created_on>2026-06-02 11:28:08</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>suhas.kp</sys_updated_by>
+            <sys_updated_on>2026-06-02 11:28:08</sys_updated_on>
+            <value>false</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

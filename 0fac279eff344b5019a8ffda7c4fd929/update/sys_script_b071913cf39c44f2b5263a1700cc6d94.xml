@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_rptp_asset_track_demo_videos</collection>
+        <condition/>
+        <description>Automatically converts video URLs to embed format and detects video type</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Demo Videos URL Converter</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[
+    // Basic video type detection
+    if (!current.u_video_type || current.u_video_type == '') {
+      var url = current.u_video_url || '';
+      if (url.indexOf('youtube.com') > -1 || url.indexOf('youtu.be') > -1) {
+        current.u_video_type = 'youtube';
+      } else if (url.indexOf('vimeo.com') > -1) {
+        current.u_video_type = 'vimeo';
+      } else if (url.indexOf('sharepoint.com') > -1) {
+        current.u_video_type = 'sharepoint';
+      } else {
+        current.u_video_type = 'direct';
+      }
+    }
+    
+    // Basic YouTube embed URL conversion
+    if (current.u_video_url && (current.u_video_type === 'youtube' || current.u_video_url.indexOf('youtube.com') > -1)) {
+      var videoId = '';
+      if (current.u_video_url.indexOf('watch?v=') > -1) {
+        videoId = current.u_video_url.split('watch?v=')[1].split('&')[0];
+      } else if (current.u_video_url.indexOf('youtu.be/') > -1) {
+        videoId = current.u_video_url.split('youtu.be/')[1].split('?')[0];
+      }
+      if (videoId) {
+        current.u_embed_url = 'https://www.youtube.com/embed/' + videoId + '?rel=0&modestbranding=1&autoplay=0';
+      }
+    } else if (current.u_video_url && current.u_video_type === 'vimeo') {
+      var vimeoId = current.u_video_url.match(/vimeo\.com\/(\d+)/);
+      if (vimeoId && vimeoId[1]) {
+        current.u_embed_url = 'https://player.vimeo.com/video/' + vimeoId[1] + '?title=0&byline=0&portrait=0';
+      }
+    } else {
+      current.u_embed_url = current.u_video_url || '';
+    }
+    
+    // Set default order
+    if (!current.u_order || current.u_order == '') {
+      current.u_order = 1;
+    }
+    
+    // Set default active
+    if (current.u_active === null || current.u_active === undefined || current.u_active === '') {
+      current.u_active = true;
+    }
+  ]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>suhas.kp</sys_created_by>
+        <sys_created_on>2026-05-29 05:59:53</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>b071913cf39c44f2b5263a1700cc6d94</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Demo Videos URL Converter</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Asset Tracking" source="x_rptp_asset_track">0fac279eff344b5019a8ffda7c4fd929</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Asset Tracking">0fac279eff344b5019a8ffda7c4fd929</sys_scope>
+        <sys_update_name>sys_script_b071913cf39c44f2b5263a1700cc6d94</sys_update_name>
+        <sys_updated_by>suhas.kp</sys_updated_by>
+        <sys_updated_on>2026-05-29 05:59:53</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=b071913cf39c44f2b5263a1700cc6d94"/>
+</record_update>
