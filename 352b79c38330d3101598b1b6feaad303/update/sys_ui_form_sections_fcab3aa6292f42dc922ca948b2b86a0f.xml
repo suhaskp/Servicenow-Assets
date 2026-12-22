@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="fcab3aa6292f42dc922ca948b2b86a0f" sys_domain="global" table="x_2311264_ai_can_0_application" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:57:55</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>cf9a7e0ef27c458ebefaa183efc700e5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2311264_ai_can_0_application" name="x_2311264_ai_can_0_application" sys_domain="global" view="Default view">fcab3aa6292f42dc922ca948b2b86a0f</sys_ui_form>
+            <sys_ui_section caption="Application Details" display_value="Application Details" name="x_2311264_ai_can_0_application" sys_domain="global" view="Default view">a3f74e3760654ffab3e4e9d8d173b8bc</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:57:55</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:57:55</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>29963bce9870470c9f9a4a366570c45f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_2311264_ai_can_0_application" name="x_2311264_ai_can_0_application" sys_domain="global" view="Default view">fcab3aa6292f42dc922ca948b2b86a0f</sys_ui_form>
+            <sys_ui_section caption="AI Analysis Results" display_value="AI Analysis Results" name="x_2311264_ai_can_0_application" sys_domain="global" view="Default view">71606bbfb7ff4ab9b7b2c23fab451783</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:57:55</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_2311264_ai_can_0_application</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:57:55</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>fcab3aa6292f42dc922ca948b2b86a0f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2311264_ai_can_0_application</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="AI Candidate Portal" source="x_2311264_ai_can_0">352b79c38330d3101598b1b6feaad303</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AI Candidate Portal">352b79c38330d3101598b1b6feaad303</sys_scope>
+            <sys_update_name>sys_ui_form_sections_fcab3aa6292f42dc922ca948b2b86a0f</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:57:55</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

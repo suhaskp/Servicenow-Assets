@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module">
+    <sys_app_module action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <application display_value="AI Candidate Portal">6d699ee0f4d84b648f3c37e24c93e185</application>
+        <assessment/>
+        <device_type/>
+        <filter/>
+        <hint/>
+        <homepage/>
+        <image/>
+        <karuna_route/>
+        <link_type>LIST</link_type>
+        <map_page/>
+        <mobile_title/>
+        <mobile_view_name>Mobile</mobile_view_name>
+        <name>x_2311264_ai_can_0_application</name>
+        <order>100</order>
+        <override_menu_roles>false</override_menu_roles>
+        <query/>
+        <report/>
+        <require_confirmation>true</require_confirmation>
+        <roles/>
+        <route/>
+        <screen/>
+        <sys_class_name>sys_app_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 08:57:54</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ae532894de9e44119441195fe66df18d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Job Applications</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AI Candidate Portal" source="x_2311264_ai_can_0">352b79c38330d3101598b1b6feaad303</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI Candidate Portal">352b79c38330d3101598b1b6feaad303</sys_scope>
+        <sys_update_name>sys_app_module_ae532894de9e44119441195fe66df18d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:57:54</sys_updated_on>
+        <timeline_page/>
+        <title>Job Applications</title>
+        <uncancelable>false</uncancelable>
+        <ux_list/>
+        <view_name/>
+        <window_name/>
+    </sys_app_module>
+</record_update>

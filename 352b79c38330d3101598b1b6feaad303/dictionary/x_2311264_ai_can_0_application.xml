@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="33fc16c46707473cbdb7b66df0bfa817" label="Job Application" name="x_2311264_ai_can_0_application" type="collection">
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" name="number" type="string"/>
+        <element label="Position Applied For" mandatory="true" name="position" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="QA Engineer" sequence="6" value="qa_engineer"/>
+                <element inactive_on_update="false" label="DevOps Engineer" sequence="5" value="devops_engineer"/>
+                <element inactive_on_update="false" label="Product Manager" sequence="3" value="product_manager"/>
+                <element inactive_on_update="false" label="Software Engineer" sequence="1" value="software_engineer"/>
+                <element inactive_on_update="false" label="UX Designer" sequence="4" value="ux_designer"/>
+                <element inactive_on_update="false" label="Data Scientist" sequence="2" value="data_scientist"/>
+            </choice>
+        </element>
+        <element default="pending" label="Analysis Status" name="analysis_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Analyzing" sequence="2" value="analyzing"/>
+                <element inactive_on_update="false" label="Failed" sequence="4" value="failed"/>
+                <element inactive_on_update="false" label="Pending" sequence="1" value="pending"/>
+                <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
+            </choice>
+        </element>
+        <element default="0" label="Years of Experience" name="years_of_experience" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Email" mandatory="true" name="email" type="email"/>
+        <element default="0" label="Matching Score (%)" name="matching_score" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Candidate Name" mandatory="true" max_length="100" name="candidate_name" type="string"/>
+        <element label="Extracted Skills" max_length="4000" name="extracted_skills" read_only="true" read_only_option="instance_configured" type="multi_two_lines"/>
+    </element>
+</database>
