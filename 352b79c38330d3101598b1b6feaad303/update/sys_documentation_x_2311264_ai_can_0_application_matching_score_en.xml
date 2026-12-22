@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="matching_score" label="Matching Score (%)" language="en" table="x_2311264_ai_can_0_application">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>matching_score</element>
+            <help/>
+            <hint/>
+            <label>Matching Score (%)</label>
+            <language>en</language>
+            <name>x_2311264_ai_can_0_application</name>
+            <plural>Matching Score (%)</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-01 08:57:51</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Matching Score (%)</sys_name>
+            <sys_package display_value="AI Candidate Portal" source="x_2311264_ai_can_0">352b79c38330d3101598b1b6feaad303</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AI Candidate Portal">352b79c38330d3101598b1b6feaad303</sys_scope>
+            <sys_update_name>sys_documentation_x_2311264_ai_can_0_application_matching_score_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-01 08:57:51</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

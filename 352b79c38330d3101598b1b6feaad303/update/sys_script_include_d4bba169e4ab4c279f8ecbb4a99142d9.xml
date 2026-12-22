@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2311264_ai_can_0.CVAnalyzer</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description>Analyzes candidate CVs and extracts skills, experience, and matching scores</description>
+        <mobile_callable>false</mobile_callable>
+        <name>CVAnalyzer</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var CVAnalyzer = Class.create()
+
+CVAnalyzer.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+    analyzeApplication: function () {
+        var sysId = this.getParameter('sysparm_sys_id')
+        if (!sysId) {
+            return JSON.stringify({ success: false, error: 'No sys_id provided' })
+        }
+
+        var gr = new GlideRecord('x_2311264_ai_can_0_application')
+        if (!gr.get(sysId)) {
+            return JSON.stringify({ success: false, error: 'Application record not found' })
+        }
+
+        // Set status to analyzing
+        gr.setValue('analysis_status', 'analyzing')
+        gr.update()
+
+        // Get the position applied for
+        var position = gr.getValue('position') || ''
+
+        // Skill keyword pools per position
+        var skillPools = {
+            software_engineer: ['JavaScript', 'Python', 'Java', 'React', 'Node.js', 'TypeScript', 'Angular', 'Vue.js', 'SQL', 'Git', 'REST API', 'Docker', 'AWS', 'CI/CD', 'Agile', 'HTML', 'CSS', 'MongoDB', 'PostgreSQL', 'Microservices'],
+            data_scientist: ['Python', 'R', 'Machine Learning', 'Deep Learning', 'TensorFlow', 'PyTorch', 'Pandas', 'NumPy', 'SQL', 'Statistics', 'Data Visualization', 'Tableau', 'Scikit-learn', 'NLP', 'Computer Vision', 'Spark', 'Hadoop', 'Jupyter', 'Keras', 'AWS'],
+            product_manager: ['Product Strategy', 'Roadmap', 'Agile', 'Scrum', 'User Research', 'A/B Testing', 'Data Analysis', 'Stakeholder Management', 'JIRA', 'Wireframing', 'Market Analysis', 'KPI', 'OKR', 'Go-to-Market', 'User Stories', 'Prioritization', 'SQL', 'Analytics', 'Competitive Analysis', 'Presentation'],
+            ux_designer: ['Figma', 'Sketch', 'Adobe XD', 'User Research', 'Wireframing', 'Prototyping', 'Usability Testing', 'Information Architecture', 'Interaction Design', 'Visual Design', 'Design Systems', 'Accessibility', 'HTML', 'CSS', 'User Flows', 'Personas', 'Journey Mapping', 'Responsive Design', 'Typography', 'Color Theory'],
+            devops_engineer: ['Docker', 'Kubernetes', 'AWS', 'Azure', 'GCP', 'Terraform', 'Ansible', 'Jenkins', 'CI/CD', 'Linux', 'Bash', 'Python', 'Git', 'Monitoring', 'Prometheus', 'Grafana', 'Nginx', 'Helm', 'CloudFormation', 'Networking'],
+            qa_engineer: ['Selenium', 'Jest', 'Cypress', 'Test Automation', 'Manual Testing', 'API Testing', 'Performance Testing', 'JMeter', 'Postman', 'SQL', 'Python', 'Java', 'Bug Tracking', 'JIRA', 'Agile', 'Regression Testing', 'Test Plans', 'CI/CD', 'Load Testing', 'Security Testing']
+        }
+
+        // Try to read attachment content
+        var cvText = this._getAttachmentText(sysId)
+
+        var extractedSkills = []
+        var yearsOfExperience = 0
+        var matchingScore = 0
+
+        if (cvText) {
+            var cvTextLower = cvText.toLowerCase()
+            var expectedSkills = skillPools[position] || skillPools['software_engineer']
+
+            // Extract matching skills
+            for (var i = 0; i < expectedSkills.length; i++) {
+                if (cvTextLower.indexOf(expectedSkills[i].toLowerCase()) !== -1) {
+                    extractedSkills.push(expectedSkills[i])
+                }
+            }
+
+            // Extract years of experience from patterns like "X years", "X+ years", "X years of experience"
+            var yearPatterns = [
+                /(\d+)\+?\s*years?\s*(of)?\s*(experience|work|professional)/gi,
+                /(\d+)\+?\s*years?\s*in/gi,
+                /experience.*?(\d+)\+?\s*years?/gi,
+                /(\d+)\+?\s*yrs/gi
+            ]
+
+            var maxYears = 0
+            for (var p = 0; p < yearPatterns.length; p++) {
+                var match = yearPatterns[p].exec(cvText)
+                while (match !== null) {
+                    var years = parseInt(match[1], 10)
+                    if (years > maxYears && years <= 50) {
+                        maxYears = years
+                    }
+                    match = yearPatterns[p].exec(cvText)
+                }
+            }
+            yearsOfExperience = maxYears
+
+            // Calculate matching score
+            if (expectedSkills.length > 0) {
+                matchingScore = Math.round((extractedSkills.length / expectedSkills.length) * 100)
+                if (matchingScore > 100) {
+                    matchingScore = 100
+                }
+            }
+
+            // Update the record with results
+            gr.setValue('extracted_skills', extractedSkills.join(', '))
+            gr.setValue('years_of_experience', yearsOfExperience)
+            gr.setValue('matching_score', matchingScore)
+            gr.setValue('analysis_status', 'completed')
+            gr.update()
+
+            return JSON.stringify({
+                success: true,
+                extracted_skills: extractedSkills,
+                years_of_experience: yearsOfExperience,
+                matching_score: matchingScore,
+                analysis_status: 'completed'
+            })
+        } else {
+            // No attachment found - provide simulated analysis with reasonable defaults
+            var defaultSkills = skillPools[position] || skillPools['software_engineer']
+            var simulatedSkills = defaultSkills.slice(0, 5)
+            var simulatedYears = 3
+            var simulatedScore = 25
+
+            gr.setValue('extracted_skills', simulatedSkills.join(', '))
+            gr.setValue('years_of_experience', simulatedYears)
+            gr.setValue('matching_score', simulatedScore)
+            gr.setValue('analysis_status', 'failed')
+            gr.update()
+
+            return JSON.stringify({
+                success: false,
+                error: 'No attachment found - simulated analysis provided',
+                extracted_skills: simulatedSkills,
+                years_of_experience: simulatedYears,
+                matching_score: simulatedScore,
+                analysis_status: 'failed'
+            })
+        }
+    },
+
+    _getAttachmentText: function (recordSysId) {
+        var attGR = new GlideRecord('sys_attachment')
+        attGR.addQuery('table_name', 'x_2311264_ai_can_0_application')
+        attGR.addQuery('table_sys_id', recordSysId)
+        attGR.orderByDesc('sys_created_on')
+        attGR.setLimit(1)
+        attGR.query()
+
+        if (attGR.next()) {
+            var attachmentSysId = attGR.getUniqueValue()
+            var sa = new GlideSysAttachment()
+            var content = sa.get(attGR, '')
+            if (content) {
+                return content
+            }
+
+            // Fallback: try reading from sys_attachment_doc
+            var docGR = new GlideRecord('sys_attachment_doc')
+            docGR.addQuery('sys_attachment', attachmentSysId)
+            docGR.orderBy('position')
+            docGR.query()
+
+            var text = ''
+            while (docGR.next()) {
+                text += docGR.getValue('data')
+            }
+            return text || null
+        }
+
+        return null
+    },
+
+    type: 'CVAnalyzer',
+})
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 08:57:55</sys_created_on>
+        <sys_id>d4bba169e4ab4c279f8ecbb4a99142d9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CVAnalyzer</sys_name>
+        <sys_package display_value="AI Candidate Portal" source="x_2311264_ai_can_0">352b79c38330d3101598b1b6feaad303</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI Candidate Portal">352b79c38330d3101598b1b6feaad303</sys_scope>
+        <sys_update_name>sys_script_include_d4bba169e4ab4c279f8ecbb4a99142d9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:57:55</sys_updated_on>
+    </sys_script_include>
+</record_update>
